@@ -13,4 +13,5 @@ with sync_playwright() as p:
     page.goto(Blooket)
     game_input = page.locator('input[name="join-code"]')
     game_input.fill(GameID)
+    page.click('button[type="submit"]')
     page.wait_for_timeout(10000)
