@@ -3,7 +3,7 @@ from playwright.sync_api import sync_playwright
 
 Name = RandLetter(8)
 BotAmmount = int(input("How Many Bots?"))
-GameID = int(input("What Is The Game ID?"))
+GameID = input("What Is The Game ID?")
 Blooket = "https://play.blooket.com/play"
 
 with sync_playwright() as p:
