@@ -14,5 +14,5 @@ with sync_playwright() as p:
     game_input = page.locator('input[name="join-code"]')
     game_input.fill(GameID)
     page.wait_for_timeout(500)
-    page.click('button[type="submit"]')
+    page.locator('button[type="submit"]').click()
     page.wait_for_timeout(10000)
