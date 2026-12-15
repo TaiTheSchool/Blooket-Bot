@@ -7,8 +7,9 @@ GameID = int(input("What Is The Game ID?"))
 Blooket = "https://play.blooket.com/play"
 
 with sync_playwright() as p:
-    browser = p.chromium.launch(headless=True)
+    browser = p.chromium.launch(headless=False)
     page = browser.new_page()
 
     page.goto(Blooket)
-    page.fill('input[name="Game ID"]', GameID)
+    game_input = page.locator('input[name="join-code"]')
+    game_input.fill(GameID)
