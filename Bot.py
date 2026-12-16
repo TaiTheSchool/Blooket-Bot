@@ -1,17 +1,19 @@
 from randletter import RandLetter
 from patchright.sync_api import sync_playwright
 
-Name = RandLetter(8)
 BotAmmount = int(input("How Many Bots?"))
 GameID = input("What Is The Game ID?")
 Blooket = "https://play.blooket.com/play"
 
 with sync_playwright() as p:
+    context = browser.new_context()
     browser = p.chromium.launch(channel="chrome", headless=False)
-    page = browser.new_page()
+    page = context.new_page()
 
     page.goto(Blooket)
     game_input = page.locator('input[name="join-code"]')
     game_input.fill(GameID)
     page.click('button[type="submit"]')
-    page.wait_for_timeout(100000)
+    game_input = page.locator('input[name="gamer"]')
+    game_input.fill(RandLetter(8))
+    page.click('button[type="submit"]')
