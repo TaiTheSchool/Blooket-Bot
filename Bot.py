@@ -17,3 +17,4 @@ with sync_playwright() as p:
     game_input = page.locator('input[name="gamer"]')
     game_input.fill(RandLetter(8))
     page.click('button[type="submit"]')
+    page.wait_for_timeout(20000)
