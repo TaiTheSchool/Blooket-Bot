@@ -6,8 +6,8 @@ GameID = input("What Is The Game ID?")
 Blooket = "https://play.blooket.com/play"
 
 with sync_playwright() as p:
-    context = browser.new_context()
     browser = p.chromium.launch(channel="chrome", headless=False)
+    context = browser.new_context()
     page = context.new_page()
 
     page.goto(Blooket)
